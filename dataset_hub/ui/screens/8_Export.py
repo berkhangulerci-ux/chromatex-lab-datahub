@@ -44,7 +44,7 @@ with tab_roi:
     if st.button("Altın ROI Dışa Aktar", type="primary"):
         target_path = Path(out).expanduser().resolve()
         if not target_path.is_relative_to(allowed_root):
-            st.error(f"Güvenlik: çıkış klasörü `{allowed_root}` altında olmalıdır.")
+            st.error(f"Çıkış klasörü `{allowed_root}` altında olmalıdır.")
         else:
             with st.spinner("A4 hedef doğrultma + 18-yama WB/CCM normalizasyonu çalışıyor…"):
                 manifest = export_curated(target_path)
@@ -113,7 +113,7 @@ with tab_cam:
         src_curated = Path(out).expanduser().resolve()
         dst_sim = Path(sim_out).expanduser().resolve()
         if not dst_sim.is_relative_to(allowed_root):
-            st.error(f"Güvenlik: çıkış klasörü `{allowed_root}` altında olmalıdır.")
+            st.error(f"Çıkış klasörü `{allowed_root}` altında olmalıdır.")
         elif not (src_curated / "manifest.json").exists():
             st.error(f"Önce Altın ROI dışa aktarın (`{src_curated / 'manifest.json'}` bulunamadı).")
         else:

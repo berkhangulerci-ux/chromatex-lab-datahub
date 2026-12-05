@@ -1,4 +1,4 @@
-"""QC kayıt detayına taşındı. Bu sayfa menüde yoktur."""
+"""Quality review opens from the gallery record."""
 
 from __future__ import annotations
 
@@ -15,6 +15,6 @@ from ui_chrome import apply_shared_ui_chrome  # noqa: E402
 
 apply_shared_ui_chrome()
 st.title("Review")
-st.info("QC artık açık kaydın detayındadır. Galeriden kaydı açın.")
+st.info("İnceleme, galerideki kaydın içindedir.")
 if st.button("Galeri"):
     st.switch_page("screens/3_Galeri.py")

@@ -9,34 +9,34 @@
 <h1 align="center">ChromaTex Lab DataHub</h1>
 
 <p align="center">
-  <strong>Kendi sunucunu kur. Fotoğraflar sende kalır.</strong><br>
-  Bring your own server for textile sample capture.
+  <strong>Self-hosted archive for standardized textile samples.</strong><br>
+  Phones and a workstation camera submit the same scene record. The hub keeps the images, calibration, and review set on infrastructure you operate.
 </p>
 
 <p align="center">
-  <a href="https://github.com/berkhangulerci-ux/chromatex-lab-mobile">Mobil uygulama</a>
+  <a href="https://github.com/berkhangulerci-ux/chromatex-lab-mobile">Mobile Capture</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/berkhangulerci-ux/chromatex-lab/blob/main/calibration_target/v2/capture_target_v2_final_a4.pdf">A4 kalibrasyon kartı</a>
+  <a href="https://github.com/berkhangulerci-ux/chromatex-lab/blob/main/calibration_target/v2/capture_target_v2_final_a4.pdf">A4 Calibration Target</a>
   &nbsp;·&nbsp;
-  <a href="PRIVACY.md">Gizlilik</a>
+  <a href="PRIVACY.md">Privacy</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/berkhangulerci-ux/chromatex-lab">ChromaTex Lab</a>
 </p>
 
-Ücretsiz ve açık kaynak (MIT). Telefonla çekilen kumaş numunelerini tek bir bilgisayarda toplar. Bulut hesabı yok. Kurduğun makine senin sunucundur.
+---
 
-Windows, macOS ve Linux üzerinde aynı komutla çalışır. Python 3.10 veya daha yeni sürüm yeter.
+ChromaTex Lab DataHub is the Bring Your Own Server (BYOS) component of the ChromaTex Lab ecosystem. It receives captures from [ChromaTex Lab Mobile](https://github.com/berkhangulerci-ux/chromatex-lab-mobile) and from the workstation page, stores them with their scene metadata, and provides calibration, review, comparison, and export.
 
-## Kurulum
+The software is free under the MIT license. There is no publisher-operated cloud. Records remain on the machine where you install the hub.
 
-Depoyu indir:
+Python 3.10 or newer. The same entry point runs on Windows, macOS, and Linux.
+
+## Install
 
 ```bash
 git clone https://github.com/berkhangulerci-ux/chromatex-lab-datahub.git
 cd chromatex-lab-datahub/dataset_hub
 ```
-
-Paketleri kur ve hub'ı başlat.
 
 Windows:
 
@@ -45,53 +45,75 @@ python -m pip install -r requirements.txt
 python start_hub.py
 ```
 
-macOS ve Linux:
+macOS and Linux:
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 start_hub.py
 ```
 
-Aynı iş için Windows'ta `start_hub.ps1`, macOS ve Linux'ta `./start_hub.sh` de kullanılır.
+`start_hub.ps1` and `start_hub.sh` call the same program.
 
-Tarayıcıda yönetim ekranını aç: <http://localhost:8788>
+Open the management interface at <http://localhost:8788>.
 
-Telefonların bağlanacağı adres, bu bilgisayarın yerel ağ adresidir: `http://<bu-bilgisayar>:8787`. Adresi mobil uygulamada Ayarlar bölümüne yaz.
+In the mobile app, set the hub address to `http://<this-computer>:8787`, using the address of the computer that is running the hub.
 
-İki kapı vardır:
-
-| Ne | Kapı |
+| Service | Port |
 |---|---|
-| Telefonların gönderdiği numuneler | 8787 |
-| Yönetim ekranı | 8788 |
+| Ingest API, used by capture clients | 8787 |
+| Management interface | 8788 |
 
-Pencereyi kapatmak yönetim ekranını durdurur. Numune alma servisi çalışmaya devam eder.
+Closing the terminal stops the management interface. The ingest API keeps running.
 
-## Kalibrasyon kartı
+## Calibration
 
-Kart bu depoda yok. Tek kopyası [ChromaTex Lab](https://github.com/berkhangulerci-ux/chromatex-lab/blob/main/calibration_target/v2/capture_target_v2_final_a4.pdf) deposundadır. A4 mat kağıda %100 ölçekle bas, kendi kartını ölç, sonra hub'da Kalibrasyon sayfasından QTX veya Lab değerlerini içeri al.
+Print the [A4 target (v2 FINAL, 600 DPI)](https://github.com/berkhangulerci-ux/chromatex-lab/blob/main/calibration_target/v2/capture_target_v2_final_a4.pdf) from the ChromaTex Lab repository at 100% scale on matte A4 paper. Measure the 18 patches on your own print with a spectrophotometer. Import the QTX file, or enter CIE L\*a\*b\* values, on the Calibration page.
 
-Hub, yama yerlerini o depodaki geometri dosyasından okur. Buraya ikinci bir kopya konmaz.
+The hub reads patch geometry from that published target. `dataset_hub/samples/example_patches.qtx` is a QTX layout specimen for the importer.
 
-`samples/example_patches.qtx` yalnızca içe aktarmayı denemek için uydurulmuş bir örnektir.
+## Service installation
 
-## İsteğe bağlı
+On Linux, the unit files in `dataset_hub/deploy/` start the API and the interface at boot. Set `WorkingDirectory` to your `dataset_hub` directory before enabling them.
 
-Masaüstü simgesi (tepsi) sunucuda gerekmez. Grafik oturumda istersen:
+On a graphical session, the tray controller is installed separately:
 
 ```bash
 python -m pip install -r requirements-tray.txt
 python hub_tray_app.py
 ```
 
-Linux'ta makine açılınca kendiliğinden başlaması için `dataset_hub/deploy/` içindeki örnek birim dosyalarını kendi klasör yoluna göre düzelt.
+When the hub is reachable beyond a network you administer, set the `HUB_API_KEY` environment variable and terminate TLS in front of ports 8787 and 8788.
 
-Güvendiğin bir ağın dışına açacaksan `HUB_API_KEY` ortam değişkenini tanımla ve bağlantının önüne HTTPS koy.
+## Ecosystem
 
-## Bu depoda olmayanlar
+| Module | Repository |
+|---|---|
+| Mobile capture (iOS and Android) | [chromatex-lab-mobile](https://github.com/berkhangulerci-ux/chromatex-lab-mobile) |
+| A4 calibration target and ecosystem index | [chromatex-lab](https://github.com/berkhangulerci-ux/chromatex-lab) |
+| This hub | [chromatex-lab-datahub](https://github.com/berkhangulerci-ux/chromatex-lab-datahub) |
 
-Kalibrasyon kartı, fabrika ölçümü, numune fotoğrafı ve hazır veritabanı yoktur. Kart [chromatex-lab](https://github.com/berkhangulerci-ux/chromatex-lab) içindedir. Mobil uygulama [chromatex-lab-mobile](https://github.com/berkhangulerci-ux/chromatex-lab-mobile) içindedir.
+---
 
-## English
+## Türkçe
 
-Free, MIT-licensed Bring Your Own Server hub. Install Python 3.10+, clone this repository, then from `dataset_hub` run `python -m pip install -r requirements.txt` and `python start_hub.py` (or `python3` / `./start_hub.sh`). Open `http://localhost:8788`. Point the mobile app at `http://<this-computer>:8787`. The printable card stays in the umbrella repository; this repo does not copy it. Measure your own card and import those readings. No sample library is included.
+ChromaTex Lab DataHub, ChromaTex Lab ekosisteminin kendi sunucunuzda çalışan arşividir. [Mobil uygulama](https://github.com/berkhangulerci-ux/chromatex-lab-mobile) ve iş istasyonu kamerası aynı sahne kaydını bu hub’a yazar. Görüntüler, kalibrasyon ve inceleme kayıtları hub’ı kurduğunuz makinede kalır. Yayıncı tarafından işletilen bir bulut yoktur.
+
+Python 3.10 veya daha yeni bir sürüm gerekir. Windows, macOS ve Linux için giriş komutu aynıdır.
+
+```bash
+git clone https://github.com/berkhangulerci-ux/chromatex-lab-datahub.git
+cd chromatex-lab-datahub/dataset_hub
+python -m pip install -r requirements.txt
+python start_hub.py
+```
+
+macOS ve Linux üzerinde `python3` ve `./start_hub.sh` kullanın. Yönetim arayüzü <http://localhost:8788> adresindedir. Mobil uygulamadaki hub adresi, bu bilgisayarın ağ adresidir: `http://<bu-bilgisayar>:8787`.
+
+| Hizmet | Kapı |
+|---|---|
+| Numune kabul API’si | 8787 |
+| Yönetim arayüzü | 8788 |
+
+Kalibrasyon kartı [ChromaTex Lab deposunda](https://github.com/berkhangulerci-ux/chromatex-lab/blob/main/calibration_target/v2/capture_target_v2_final_a4.pdf) yayımlanır. PDF’yi mat A4 kağıda %100 ölçekle basın. Kendi baskınızın 18 yamasını spektrofotometre ile ölçün. Ölçümleri Kalibrasyon sayfasından QTX dosyası veya CIE L\*a\*b\* değerleri olarak içeri alın. `dataset_hub/samples/example_patches.qtx`, içe aktarıcının kabul ettiği QTX düzenini gösterir.
+
+Linux açılış birimleri `dataset_hub/deploy/` altındadır. `WorkingDirectory` değerini kendi kurulum dizininize göre düzenleyin. Grafik oturumda tepsi denetçisi `requirements-tray.txt` ile kurulur. Hub, yönettiğiniz ağın dışından erişilecekse `HUB_API_KEY` tanımlayın ve 8787 ile 8788 kapılarının önüne TLS koyun.

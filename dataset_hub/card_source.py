@@ -1,9 +1,8 @@
-"""Read the one published calibration card from chromatex-lab.
+"""Locate the published v2 FINAL target layout.
 
-This repository does not ship a second copy of the card. If a sibling
-``calibration_target`` folder is already on disk, that file is used.
-Otherwise the geometry JSON is fetched from the canonical repository
-into ``.card_cache/``, which is not part of this repo.
+A local ``calibration_target/target_layout_v2_final.json`` is used when it
+is installed beside this package. Otherwise the file is retrieved from
+the ChromaTex Lab repository into ``.card_cache/``.
 """
 
 from __future__ import annotations

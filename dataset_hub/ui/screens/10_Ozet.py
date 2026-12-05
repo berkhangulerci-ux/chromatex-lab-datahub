@@ -64,7 +64,7 @@ for col, kind in zip(cols, ["fabric_state", "label", "fabric_type", "fabric_colo
 
 st.divider()
 st.subheader("İndeks")
-st.caption("Yalnızca record.json alanlarını okur. Çekim dosyalarını silmez ve yeniden kodlamaz.")
+st.caption("Kayıt listesini sahne bilgilerinden yeniden oluşturur.")
 if st.button("İndeksi yenile"):
     with st.spinner("İndeks yenileniyor…"):
         n = rebuild_index()

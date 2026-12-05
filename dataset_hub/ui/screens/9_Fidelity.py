@@ -1,4 +1,4 @@
-"""Tek kare önizleme Export içine taşındı. Bu sayfa menüde yoktur."""
+"""Single-frame target preview opens from Export."""
 
 from __future__ import annotations
 
@@ -15,6 +15,6 @@ from ui_chrome import apply_shared_ui_chrome  # noqa: E402
 
 apply_shared_ui_chrome()
 st.title("Fidelity")
-st.info("Tek kare önizleme Export sayfasının Tek kare sekmesindedir.")
+st.info("Tek kare önizleme, Dışa aktarma sayfasındadır.")
 if st.button("Export"):
     st.switch_page("screens/8_Export.py")

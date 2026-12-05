@@ -68,9 +68,9 @@ with tab_print:
     if not generator_available():
         st.subheader("Baskı kartı")
         st.markdown(
-            "Kartın tek kopyası ChromaTex Lab deposundadır. "
-            f"[A4 PDF]({CARD_PAGE}) dosyasını %100 ölçekle bas. "
-            "Kendi ölçümünü bu sayfadaki QTX veya Lab sekmesinden içeri al."
+            "A4 kalibrasyon kartı ChromaTex Lab deposunda yayımlanır. "
+            f"[PDF (600 DPI)]({CARD_PAGE}) dosyasını mat kağıda %100 ölçekle basın. "
+            "Baskınızın 18 yamasını ölçün ve QTX veya Lab sekmesinden içeri alın."
         )
     else:
         _render_local_print_card()

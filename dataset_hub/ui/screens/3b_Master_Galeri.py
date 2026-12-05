@@ -107,7 +107,7 @@ def _inspect_dialog(rid: str, titles: dict[tuple[str, str], str]) -> None:
     codes = dict(rec.get("fabric_codes") or {})
     img_c1, img_c2 = st.columns(2, gap="medium")
     with img_c1:
-        st.caption("Ham çekim (dokunulmaz)")
+        st.caption("Ham çekim")
         if it.get("image_path") and Path(str(it["image_path"])).is_file():
             st.image(str(it["image_path"]), width="stretch", alt=f"Ham çekim {rid}")
         else:
@@ -229,9 +229,7 @@ head_l, head_r1, head_r2 = st.columns([3.4, 1.5, 0.9], vertical_alignment="botto
 with head_l:
     st.title("Master Galeri — Eğitim Hazırlık")
     st.caption(
-        "Kapılardan geçen kayıtların 100×100 mm merkez kumaş penceresini "
-        "(3×3 lineer Ridge CCM ile kalibrasyon kartına göre normalize) gösterir. "
-        "Ham görüntülere dokunulmaz."
+        "Kalibrasyon kartına göre normalize edilmiş 100×100 mm kumaş penceresi."
     )
 with head_r1:
     pending_n = stats["pending"]

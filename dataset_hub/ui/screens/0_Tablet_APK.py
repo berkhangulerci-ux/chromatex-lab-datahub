@@ -99,9 +99,8 @@ direct_url = lan_download_url(host)
 if not info.ok:
     st.error(info.message)
     st.info(
-        "GitHub Releases’ta APK yoksa veya erişilemiyorsa `releases/chromatex-lab-latest.apk` "
-        "yerel kopyasını `publish_release.ps1` ile yayınlayın. Özel repo için sunucuda "
-        "`GITHUB_TOKEN` (veya `GH_TOKEN`) tanımlayın."
+        "Kurulum paketi bulunamadı. `releases/chromatex-lab-latest.apk` dosyasını bu dizine koyun "
+        "veya `DATASET_HUB_APK_GITHUB_REPO` ile paketin bulunduğu herkese açık sürüm deposunu belirtin."
     )
     st.stop()
 

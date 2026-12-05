@@ -24,7 +24,7 @@ from ui_chrome import safe_dataframe
 
 
 def render_fidelity_preview() -> None:
-    st.caption("Kayıt kimliği, operatör veya parti ile ara. Açılışta bütün arşiv okunmaz.")
+    st.caption("Kayıt kimliği, operatör veya parti ile arayın.")
     pinned = str(st.session_state.get("fidelity_record_id") or "")
     query = st.text_input("Kayıt ara", value=pinned, key="fidelity_query")
     hits = search_records(query, limit=30, record_id=pinned or None)

@@ -1,6 +1,6 @@
 """Spektrofotometresiz göreli renk kıyaslama (A ↔ B, 18-yama B→A transferi) ve Go/No-Go doğrulama.
 
-Ham çekimlere dokunulmaz. İki çekim aynı A4 v2 kalibrasyon kartıyla yapıldığında,
+İki çekim aynı A4 v2 kalibrasyon kartıyla yapıldığında,
 B çekiminin 18 renk yamasını A çekiminin 18 renk yamasına lineer sRGB (veya 16-bit
 RAW/DNG) uzayında eşleyen 3×3 Ridge transfer matrisi fit eder; ardından ortadaki
 kumaş penceresinin renk farkını (ΔE00, ΔL*, Δa*, Δb*, ΔC*) ve güven kapılarını hesaplar.
