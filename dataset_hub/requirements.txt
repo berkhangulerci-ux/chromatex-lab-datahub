@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+streamlit>=1.57
+pillow>=9
+qrcode[pil]>=7.4
+numpy>=1.24
+scipy>=1.11
+pandas>=2.0
+# QTX spektrum→Lab: gömülü cie_d65_10nm.json (harici colour-science gerekmez)

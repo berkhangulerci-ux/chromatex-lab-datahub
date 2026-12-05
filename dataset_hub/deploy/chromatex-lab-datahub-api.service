@@ -1,0 +1,17 @@
+# Example systemd unit. Edit WorkingDirectory and the Python path, then:
+#   sudo cp chromatex-lab-datahub-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now chromatex-lab-datahub-api.service
+
+[Unit]
+Description=ChromaTex Lab DataHub ingest API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/chromatex-lab-datahub/dataset_hub
+ExecStart=/usr/bin/python3 receive_server.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

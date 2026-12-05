@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+dataset_hub/inbox/
+dataset_hub/hub.sqlite
+dataset_hub/hub.sqlite-*
+dataset_hub/devices.json
+dataset_hub/logs/
+dataset_hub/releases/*.apk
+data/

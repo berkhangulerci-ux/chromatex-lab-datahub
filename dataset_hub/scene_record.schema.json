@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chromatex-scene-record-v2",
+  "title": "Scene Record",
+  "description": "Tek Hub sahne kaydı — tüm istemciler (android/ios/pc_webcam).",
+  "type": "object",
+  "required": ["record_id", "fabric_state", "label", "capture", "calibration_batch_id"],
+  "properties": {
+    "record_id": { "type": "string" },
+    "created_at": { "type": "string" },
+    "operator": { "type": "string" },
+    "device_id": { "type": "string" },
+    "calibration_batch_id": { "type": "string" },
+    "fabric_window_mm": { "type": "number" },
+    "train_eligible": { "type": "boolean" },
+    "fabric_state": { "type": "string" },
+    "label": { "type": "string" },
+    "fabric_type": { "type": "string" },
+    "fabric_color": { "type": "string" },
+    "label_note": { "type": "string" },
+    "fabric_codes": {
+      "type": "object",
+      "properties": {
+        "orgu_kodu": { "type": "string" },
+        "sip_no": { "type": "string" },
+        "isemri_no": { "type": "string" },
+        "makina_no": { "type": "string" },
+        "parti_no": {
+          "type": "string",
+          "description": "X9999999-99 (P üretim, T tamir). Boş serbest.",
+          "pattern": "^([A-Za-z]\\d{7}-\\d{2})?$"
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "required": ["image_file"],
+      "properties": {
+        "client_type": {
+          "type": "string",
+          "enum": ["android", "ios", "pc_webcam", "other"]
+        },
+        "device": { "type": "object" },
+        "camera": { "type": "object" },
+        "light": { "type": "object" },
+        "geometry": { "type": "object" },
+        "image_file": { "type": "string" },
+        "purpose": {
+          "type": "string",
+          "enum": ["device_calibration", "scene_capture", "sim_pair"]
+        }
+      }
+    },
+    "hub_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

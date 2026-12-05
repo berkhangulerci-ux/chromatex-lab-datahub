@@ -1,0 +1,14 @@
+# Example systemd unit for the management UI. Edit WorkingDirectory first.
+
+[Unit]
+Description=ChromaTex Lab DataHub UI
+After=network.target chromatex-lab-datahub-api.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/chromatex-lab-datahub/dataset_hub
+ExecStart=/usr/bin/python3 -m streamlit run ui/app.py --server.port 8788 --server.address 0.0.0.0 --server.headless true
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

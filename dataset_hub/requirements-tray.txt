@@ -1,0 +1,2 @@
+# Desktop tray only. Headless Mac/Linux/Windows servers do not need this.
+pystray>=0.19

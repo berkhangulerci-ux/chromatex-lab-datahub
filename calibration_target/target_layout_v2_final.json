@@ -1,0 +1,238 @@
+{
+  "target_id": "capture_target_v2_final",
+  "status": "PRODUCTION_READY",
+  "fabric_window_mm": 100.0,
+  "center_mm": {
+    "x": 105.0,
+    "y": 134.75
+  },
+  "rings_mm": {
+    "inner_color": 5.0,
+    "middle_white": 6.0,
+    "outer_black": 8.0,
+    "color_srgb": [
+      20,
+      170,
+      70
+    ],
+    "black_outer_half": 69.0,
+    "black_inner_half": 61.0,
+    "color_outer_half": 55.0,
+    "fabric_half": 50.0
+  },
+  "orientation_anchor_mm": {
+    "corner": "top_left",
+    "size": 7.0,
+    "center_offset": {
+      "dx": -75.5,
+      "dy": -75.5
+    }
+  },
+  "qr_stamp_mm": {
+    "corner": "title_band_right_patch_x",
+    "size": 14.0,
+    "page_mm": {
+      "x": 177.0,
+      "y": 4.0
+    },
+    "align": {
+      "icon_y_mm": 4.0,
+      "right_patch_x_mm": 177.0
+    },
+    "center_offset": {
+      "dx": 79.0,
+      "dy": -123.75
+    }
+  },
+  "patches": [
+    {
+      "id": "N0_white",
+      "label": "W",
+      "row": "top",
+      "center_offset_mm": {
+        "dx": -39.0,
+        "dy": -79.0
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "N1_gray25",
+      "label": "G25",
+      "row": "top",
+      "center_offset_mm": {
+        "dx": -19.5,
+        "dy": -79.0
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "N2_gray50",
+      "label": "G50",
+      "row": "top",
+      "center_offset_mm": {
+        "dx": 0.0,
+        "dy": -79.0
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "N3_gray75",
+      "label": "G75",
+      "row": "top",
+      "center_offset_mm": {
+        "dx": 19.5,
+        "dy": -79.0
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "N4_black",
+      "label": "K",
+      "row": "top",
+      "center_offset_mm": {
+        "dx": 39.0,
+        "dy": -79.0
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "N5_gray40",
+      "label": "G40",
+      "row": "bottom",
+      "center_offset_mm": {
+        "dx": -39.0,
+        "dy": 92.5
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "N6_gray60",
+      "label": "G60",
+      "row": "bottom",
+      "center_offset_mm": {
+        "dx": -19.5,
+        "dy": 92.5
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "S_skin",
+      "label": "Sk",
+      "row": "bottom",
+      "center_offset_mm": {
+        "dx": 0.0,
+        "dy": 92.5
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "P_purple",
+      "label": "P",
+      "row": "bottom",
+      "center_offset_mm": {
+        "dx": 19.5,
+        "dy": 92.5
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "T_teal",
+      "label": "Te",
+      "row": "bottom",
+      "center_offset_mm": {
+        "dx": 39.0,
+        "dy": 92.5
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "R_red",
+      "label": "R",
+      "row": "left",
+      "center_offset_mm": {
+        "dx": -87.0,
+        "dy": -29.25
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "G_green",
+      "label": "G",
+      "row": "left",
+      "center_offset_mm": {
+        "dx": -87.0,
+        "dy": -9.75
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "B_blue",
+      "label": "B",
+      "row": "left",
+      "center_offset_mm": {
+        "dx": -87.0,
+        "dy": 9.75
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "Y_yellow",
+      "label": "Y",
+      "row": "left",
+      "center_offset_mm": {
+        "dx": -87.0,
+        "dy": 29.25
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "C_cyan",
+      "label": "C",
+      "row": "right",
+      "center_offset_mm": {
+        "dx": 79.0,
+        "dy": -29.25
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "M_magenta",
+      "label": "M",
+      "row": "right",
+      "center_offset_mm": {
+        "dx": 79.0,
+        "dy": -9.75
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "O_orange",
+      "label": "O",
+      "row": "right",
+      "center_offset_mm": {
+        "dx": 79.0,
+        "dy": 9.75
+      },
+      "size_mm": 14.0
+    },
+    {
+      "id": "F_fabric_beige",
+      "label": "Fb",
+      "row": "right",
+      "center_offset_mm": {
+        "dx": 79.0,
+        "dy": 29.25
+      },
+      "size_mm": 14.0
+    }
+  ],
+  "overlap_check": "pass",
+  "png": "capture_target_v2_final_a4.png",
+  "pdf": "capture_target_v2_final_a4.pdf",
+  "production": {
+    "code": "CTL|v2f|20261126|print",
+    "date": "2026-11-26",
+    "batch": "print",
+    "dpi": 600
+  }
+}
