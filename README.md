@@ -1,9 +1,5 @@
 <p align="center">
-  <img src="assets/icon.jpg" alt="ChromaTex Lab DataHub" width="128" />
-</p>
-
-<p align="center">
-  <img src="assets/header.jpg" alt="ChromaTex Lab DataHub" width="820" />
+  <img src="assets/header.jpg" alt="ChromaTex Lab DataHub — Bring Your Own Server" width="820" />
 </p>
 
 <h1 align="center">ChromaTex Lab DataHub</h1>
