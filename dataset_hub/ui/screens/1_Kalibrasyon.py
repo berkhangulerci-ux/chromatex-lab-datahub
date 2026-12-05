@@ -31,9 +31,11 @@ from calibration_store import (
 )
 from db import init_db
 from print_target_card import (
+    CARD_PAGE,
     card_paths,
     create_print_card,
     current_production,
+    generator_available,
     list_print_archives,
 )
 from qtx_import import import_qtx_into_batch, parse_qtx_bytes, resolve_patch_id
@@ -63,7 +65,18 @@ ids = [b["batch_id"] for b in batches]
 active = get_active_batch_id()
 
 with tab_print:
-    st.subheader("Capture Target v2 FINAL — baskı kartı")
+    if not generator_available():
+        st.subheader("Baskı kartı")
+        st.markdown(
+            "Kartın tek kopyası ChromaTex Lab deposundadır. "
+            f"[A4 PDF]({CARD_PAGE}) dosyasını %100 ölçekle bas. "
+            "Kendi ölçümünü bu sayfadaki QTX veya Lab sekmesinden içeri al."
+        )
+    else:
+        _render_local_print_card()
+
+
+def _render_local_print_card() -> None:
     st.caption(
         "600 DPI A4 · ChromaTex Lab · QR `CTL|v2f|YYYYMMDD|<batch>` · "
         "ölçü bloğu (halka/yama) değişmez"

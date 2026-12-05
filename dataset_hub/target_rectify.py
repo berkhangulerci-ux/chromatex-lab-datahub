@@ -68,8 +68,11 @@ class RectifyResult:
 
 
 def load_v2_layout() -> dict[str, Any]:
-    if LAYOUT_V2_PATH.exists():
-        return json.loads(LAYOUT_V2_PATH.read_text(encoding="utf-8"))
+    from card_source import layout_file
+
+    path = layout_file()
+    if path is not None and path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
     return {}
 
 

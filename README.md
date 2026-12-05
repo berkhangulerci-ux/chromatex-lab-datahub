@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/icon.png" alt="ChromaTex Lab" width="96" />
+  <img src="assets/icon.jpg" alt="ChromaTex Lab DataHub" width="128" />
 </p>
 
 <p align="center">
-  <img src="assets/banner.png" alt="ChromaTex Lab" width="820" />
+  <img src="assets/header.jpg" alt="ChromaTex Lab DataHub" width="820" />
 </p>
 
 <h1 align="center">ChromaTex Lab DataHub</h1>
@@ -69,7 +69,9 @@ Pencereyi kapatmak yönetim ekranını durdurur. Numune alma servisi çalışmay
 
 ## Kalibrasyon kartı
 
-Kartı [buradan](https://github.com/berkhangulerci-ux/chromatex-lab/blob/main/calibration_target/v2/capture_target_v2_final_a4.pdf) indir. A4 mat kağıda %100 ölçekle bas. Bu depoda başkasının spektrofotometre ölçümü yoktur. Kendi kartını ölç, sonra hub'da Kalibrasyon sayfasından QTX dosyası veya Lab değerlerini içeri al.
+Kart bu depoda yok. Tek kopyası [ChromaTex Lab](https://github.com/berkhangulerci-ux/chromatex-lab/blob/main/calibration_target/v2/capture_target_v2_final_a4.pdf) deposundadır. A4 mat kağıda %100 ölçekle bas, kendi kartını ölç, sonra hub'da Kalibrasyon sayfasından QTX veya Lab değerlerini içeri al.
+
+Hub, yama yerlerini o depodaki geometri dosyasından okur. Buraya ikinci bir kopya konmaz.
 
 `samples/example_patches.qtx` yalnızca içe aktarmayı denemek için uydurulmuş bir örnektir.
 
@@ -88,8 +90,8 @@ Güvendiğin bir ağın dışına açacaksan `HUB_API_KEY` ortam değişkenini t
 
 ## Bu depoda olmayanlar
 
-Fabrika ölçümleri, numune fotoğrafları ve hazır bir veritabanı yoktur. Mobil uygulamanın kaynak kodu [chromatex-lab-mobile](https://github.com/berkhangulerci-ux/chromatex-lab-mobile) deposundadır. Marka sayfası [chromatex-lab](https://github.com/berkhangulerci-ux/chromatex-lab) deposundadır.
+Kalibrasyon kartı, fabrika ölçümü, numune fotoğrafı ve hazır veritabanı yoktur. Kart [chromatex-lab](https://github.com/berkhangulerci-ux/chromatex-lab) içindedir. Mobil uygulama [chromatex-lab-mobile](https://github.com/berkhangulerci-ux/chromatex-lab-mobile) içindedir.
 
 ## English
 
-Free, MIT-licensed Bring Your Own Server hub. Install Python 3.10+, clone this repository, then from `dataset_hub` run `python -m pip install -r requirements.txt` and `python start_hub.py` (or `python3` / `./start_hub.sh`). Open `http://localhost:8788`. Point the mobile app at `http://<this-computer>:8787`. Print the A4 card from the umbrella repository, measure it yourself, and import those readings. No sample library is included.
+Free, MIT-licensed Bring Your Own Server hub. Install Python 3.10+, clone this repository, then from `dataset_hub` run `python -m pip install -r requirements.txt` and `python start_hub.py` (or `python3` / `./start_hub.sh`). Open `http://localhost:8788`. Point the mobile app at `http://<this-computer>:8787`. The printable card stays in the umbrella repository; this repo does not copy it. Measure your own card and import those readings. No sample library is included.

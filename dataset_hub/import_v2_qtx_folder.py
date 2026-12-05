@@ -1,9 +1,7 @@
 """One-shot: klasördeki QTX dosyalarını (1 dosya = 1 yama) kalibrasyon batch'ine yaz.
 
 Örnek:
-  python import_v2_qtx_folder.py
-  python import_v2_qtx_folder.py --folder ..\\calibration_target\\spektraread\\v2_final \\
-      --batch Target_v2_Final_2026-11-17 --activate
+  python import_v2_qtx_folder.py --folder C:\\olcumler\\qtx --batch my-card --activate
 """
 
 from __future__ import annotations
@@ -15,13 +13,7 @@ from pathlib import Path
 from calibration_store import create_batch, get_batch, set_active_batch
 from qtx_import import import_qtx_into_batch, parse_qtx_file, resolve_patch_id
 
-DEFAULT_FOLDER = (
-    Path(__file__).resolve().parent.parent
-    / "calibration_target"
-    / "spektraread"
-    / "v2_final"
-)
-DEFAULT_BATCH = "Target_v2_Final_2026-11-17"
+DEFAULT_BATCH = "my-card"
 
 
 def _with_filename_fallback(path: Path, measurements: list[dict]) -> list[dict]:
@@ -37,7 +29,7 @@ def _with_filename_fallback(path: Path, measurements: list[dict]) -> list[dict]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Import per-patch QTX folder into a batch")
-    ap.add_argument("--folder", type=Path, default=DEFAULT_FOLDER)
+    ap.add_argument("--folder", type=Path, required=True)
     ap.add_argument("--batch", default=DEFAULT_BATCH)
     ap.add_argument("--activate", action="store_true", help="Set active_batch_id after full import")
     ap.add_argument("--create", action="store_true", help="Create batch if missing")

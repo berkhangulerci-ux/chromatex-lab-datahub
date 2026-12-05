@@ -9,3 +9,4 @@ dataset_hub/devices.json
 dataset_hub/logs/
 dataset_hub/releases/*.apk
 data/
+dataset_hub/.card_cache/

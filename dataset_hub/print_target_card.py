@@ -16,6 +16,14 @@ _HUB = Path(__file__).resolve().parent
 _LAB = _HUB.parent
 _CAL = _LAB / "calibration_target"
 _GEN = _CAL / "generate_a4_target_v2_final.py"
+CARD_PAGE = (
+    "https://github.com/berkhangulerci-ux/chromatex-lab/blob/main/"
+    "calibration_target/v2/capture_target_v2_final_a4.pdf"
+)
+
+
+def generator_available() -> bool:
+    return _GEN.is_file()
 
 
 def _load_generator():

@@ -28,6 +28,13 @@ def load_target_layout_json(target_id: str) -> str | None:
         "capture_target_v2_final": TARGET_LAYOUT_V2_FINAL,
         "capture_target_v1": TARGET_LAYOUT_V1,
     }
+    if target_id == "capture_target_v2_final":
+        from card_source import layout_file
+
+        path = layout_file()
+        if path is not None and path.is_file():
+            return path.read_text(encoding="utf-8")
+        return None
     path = candidates.get(target_id)
     if path and path.exists():
         return path.read_text(encoding="utf-8")
